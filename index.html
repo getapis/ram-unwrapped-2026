@@ -227,6 +227,38 @@ section.s { padding: clamp(90px, 13vw, 170px) 0; position: relative; }
 .gala cite i { width: 28px; height: 28px; border-radius: 50%; background: var(--ember); color: #fff; display: grid; place-items: center; font-style: normal; font-family: 'Manrope'; font-weight: 800; font-size: 13px; }
 .films { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
 .films span { padding: 8px 14px; border-radius: 999px; background: rgba(243,241,234,.1); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: 'Manrope'; font-weight: 700; font-size: 14px; }
+.films a.go { padding: 8px 16px; border-radius: 999px; background: var(--ember); color: #fff; text-decoration: none; font-family: 'Manrope'; font-weight: 800; font-size: 14px; }
+
+/* ───────── GALA VAULT ───────── */
+.lock { max-width: 560px; padding: clamp(22px, 3vw, 34px); border-radius: 24px; background: var(--night2); border: 1px solid var(--line); }
+.lock .lk { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,75,46,.12); display: grid; place-items: center; margin-bottom: 18px; }
+.lock .lk svg { width: 22px; height: 22px; stroke: var(--ember); fill: none; stroke-width: 2; stroke-linecap: round; }
+.lock label { display: block; font-family: 'Manrope'; font-weight: 800; font-size: 21px; letter-spacing: -.02em; margin-bottom: 16px; }
+.lock .row { display: flex; gap: 10px; }
+.lock input { flex: 1; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1px solid rgba(243,241,234,.18); background: var(--night); color: var(--chalk); font: inherit; font-size: 16px; }
+.lock input:focus { outline: none; border-color: var(--ember); }
+.lock .pill { padding: 11px 20px; }
+.lock .msg { min-height: 22px; margin-top: 12px; font-size: 14px; color: var(--ember2); }
+.lock.shake { animation: shake .42s; }
+@keyframes shake { 20%,60% { transform: translateX(-8px) } 40%,80% { transform: translateX(8px) } }
+.vg { font-family: 'Manrope'; font-weight: 800; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); margin: 8px 0 18px; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px 20px; margin-bottom: 56px; }
+@media (min-width: 760px) { .vgrid.two { grid-template-columns: repeat(2, 1fr); } }
+.vcard { display: flex; flex-direction: column; gap: 3px; text-align: left; animation: vin .7s var(--ease) both; }
+@keyframes vin { from { opacity: 0; transform: translateY(24px) } }
+.vthumb { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--line); background: radial-gradient(circle at 70% 30%, rgba(255,75,46,.22), transparent 60%), var(--night3); }
+.vthumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.vcard:hover .vthumb img { transform: scale(1.05); }
+.vplay { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; border-radius: 50%; background: var(--ember); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: transform .3s var(--ease); }
+.vcard:hover .vplay { transform: scale(1.1); }
+.vplay svg { width: 16px; height: 18px; fill: #fff; margin-left: 4px; }
+.vyt { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 8px; background: rgba(0,0,0,.72); font-size: 12px; font-weight: 700; color: var(--mute2); }
+.vdur { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 8px; background: rgba(0,0,0,.72); font-size: 12px; font-weight: 700; }
+.vt { font-family: 'Manrope'; font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.vs { color: var(--mute); font-size: 14px; }
+.vcard.soon { cursor: default; } .vcard.soon .vplay { display: none; } .vcard.soon .vthumb { opacity: .55; }
+.vfoot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; color: var(--mute); font-size: 14px; }
+.vfoot button { text-decoration: underline; text-underline-offset: 3px; color: var(--mute2); font-size: 14px; }
 
 /* ───────── NOT ALONE ───────── */
 .alone { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
@@ -473,8 +505,26 @@ footer b { color: var(--chalk); font-family: 'Manrope'; font-weight: 800; }
       <h2 class="display" style="margin-top:14px">10 films.<br />One night.</h2>
       <blockquote>“The videos you did blew people away.”</blockquote>
       <cite><i>M</i>Mel</cite>
-      <div class="films"><span>Fight Recap 2026</span><span>Where It All Began</span><span>What We Built</span><span>Community</span><span>Fighter of the Year</span><span>Heart of Urban</span><span>Knockout of the Year</span><span>The Rise Award</span></div>
+      <div class="films"><span>Fight Recap 2026</span><span>Where It All Began</span><span>What We Built</span><span>Community</span><span>Fighter of the Year</span><span>Heart of Urban</span><span>Fight of the Year</span><span>Knockout of the Year</span><span>The Rise Award</span><span>Urban Warrior</span><a class="go" href="#vault">Watch them ↓</a></div>
     </div>
+  </div>
+</section>
+
+<!-- ═══════════ GALA VAULT (password) ═══════════ -->
+<section class="s" id="vault">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="eyebrow">The Gala screenings</span>
+      <h2 class="display">Watch them<br /><span class="em">again.</span></h2>
+      <p>All 10 big-screen films from Gala night.</p>
+    </div>
+    <form class="lock rv" id="lock" autocomplete="off">
+      <div class="lk"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <label for="lock-pw">Enter the password to watch.</label>
+      <div class="row"><input id="lock-pw" type="password" placeholder="Password" autocomplete="current-password" required /><button class="pill" type="submit"><span class="pd"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>Unlock</button></div>
+      <div class="msg" id="lock-msg" role="status" aria-live="polite"></div>
+    </form>
+    <div id="vault-grid" hidden></div>
   </div>
 </section>
 
@@ -691,7 +741,8 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ─── theater ─── */
 const theater = $('#theater'), screen = $('#screen'), endcard = $('#endcard');
-let lastFocus = null, player = null;
+let lastFocus = null, player = null, playerSrc = null;
+const mTitle = $('.m-title', theater), FILM_TITLE = mTitle.innerHTML;
 function embedFor(src) {
   let m;
   if ((m = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/))) return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
@@ -699,22 +750,26 @@ function embedFor(src) {
   if ((m = src.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) return `https://drive.google.com/file/d/${m[1]}/preview`;
   return null;
 }
-function openFilm() {
+function openFilm(src = FILM_SRC, title = '') {
   lastFocus = document.activeElement;
   endcard.classList.remove('show');
-  if (!FILM_SRC) { if (!$('#soon')) screen.insertAdjacentHTML('afterbegin', '<div id="soon" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#000 url(' + FILM_POSTER + ') center/cover"><div style="background:rgba(10,10,12,.85);padding:26px 30px;border-radius:18px"><div class="eyebrow">Almost there</div><div style="font-family:Manrope;font-weight:800;font-size:28px;margin-top:8px">The film is premiering soon.</div></div></div>'); theater.classList.add('open'); document.body.style.overflow = 'hidden'; return; }
+  mTitle.innerHTML = title || FILM_TITLE;
+  theater.setAttribute('aria-label', mTitle.textContent);
+  if (player && playerSrc !== src) { player.remove(); player = null; }
+  if (!src) { if (!$('#soon')) screen.insertAdjacentHTML('afterbegin', '<div id="soon" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#000 url(' + FILM_POSTER + ') center/cover"><div style="background:rgba(10,10,12,.85);padding:26px 30px;border-radius:18px"><div class="eyebrow">Almost there</div><div style="font-family:Manrope;font-weight:800;font-size:28px;margin-top:8px">The film is premiering soon.</div></div></div>'); theater.classList.add('open'); document.body.style.overflow = 'hidden'; return; }
   if (!player) {
-    const emb = embedFor(FILM_SRC);
-    if (emb) { player = document.createElement('iframe'); player.src = emb; player.allow = 'autoplay; fullscreen; picture-in-picture'; player.allowFullscreen = true; player.title = 'RAM UNWRAPPED 2026'; }
+    const emb = embedFor(src), own = src === FILM_SRC;
+    if (emb) { player = document.createElement('iframe'); player.src = emb; player.allow = 'autoplay; fullscreen; picture-in-picture'; player.allowFullscreen = true; player.title = mTitle.textContent; }
     else {
-      player = document.createElement('video'); player.src = FILM_SRC; player.poster = FILM_POSTER; player.controls = true; player.playsInline = true; player.preload = 'auto';
-      player.addEventListener('ended', () => endcard.classList.add('show'));
+      player = document.createElement('video'); player.src = src; if (own) player.poster = FILM_POSTER; player.controls = true; player.playsInline = true; player.preload = 'auto';
+      if (own) player.addEventListener('ended', () => endcard.classList.add('show'));
     }
+    playerSrc = src;
     screen.prepend(player);
   }
   theater.classList.add('open'); document.body.style.overflow = 'hidden';
   if (player.tagName === 'VIDEO') { player.play().catch(() => {}); }
-  else if (!player.src) player.src = embedFor(FILM_SRC);
+  else if (!player.src) player.src = embedFor(src);
   setTimeout(() => $('.x', theater).focus({ preventScroll: true }), 50);
 }
 function closeModal(m) {
@@ -722,7 +777,56 @@ function closeModal(m) {
   if (m === theater && player) { if (player.tagName === 'VIDEO') player.pause(); else player.removeAttribute('src'); }
   if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
-$$('[data-play]').forEach(b => b.addEventListener('click', openFilm));
+$$('[data-play]').forEach(b => b.addEventListener('click', () => openFilm()));
+
+/* ─── gala vault: titles + links are AES-GCM encrypted (gala-vault/seal.py) ─── */
+const VAULT = /*VAULT*/{"iter":250000,"salt":"wHlIaZ76T2ZuB3/8+Rre6g==","iv":"6Oply/eEmM71CXL+","ct":"OvgMPHlnGdIRM8Dz27YvrN11NlJvL8pRErpuMTyEvGIkE8cIb5NcjQ4nmGmEKQ1hLORS4QvmXcoYm/J78y5VERkv9rxGpYyPJU0T1J4rWZ+3VBcq+BUrGaypjUYbgVrG0ZsAazrdGboYyzNHMaH61pC7VmeC7yYcmCx0oQdkUUOGPN2M01n2NLy3ti/62RsCeIQ2F5th5o6Vi6lVuMO5oPajyFPhGK1O7kqgtY2IkIX8rJ+U/hGBI+NQ31r8F3Alq9LtBJC2AQapMRmnnvlrgjmJ0hoSMqv21XrygOYcCr0GaqRXLdRuIh4he8IykMyZ/sGHAi8OlMtPDfZdM/EMBz+4feuxHKXqcnYRVBOgQloEqVcB8uo2sWALqyiQCDeeTSFOSa+yH4oo3oDBYl2Ice/fMOTryhS02fyOPIJGdN19UPRgzqBXLCVOKfpfJAshes6PPkEUxgfg03qqcGWhdfdS4L7Mal8RBN7NnfjQWKMeOqUoOhY9yI7erGmpT3IG2poVAPk7x1DMSpBxVgtkIakEpGn8wWV2lwRIUy5GMoo3aWtQaRAHwA1U42WNCkiJBv1G5e56KQ9i12KJd+i8jDMxcjMfL/CcJP9YPCRECuK/XyjNUkgb0pWxhfi2ksCPT2b/fypDB2OarIjegN2vnqmsQkyyNz+ORRQPxBczIfh2JFGFDYF2S3JTlUeT2B4+lK0IxmEZDibUT9uPyu9tUQ1urgFOu09wvahq5PMGGN07rJlr5a8G2NTqkHMQXGIQGNAh4sPuhmQeIqEB7Obf+xAH2/1JOOdlRwyYsA2kS6gHR+4xlmUmjgGmS/AOfJvQSt6iDC0OhNoTS60tdIsygNVQqa6H0dsl/WXjAogiqfiw/btJsJ+DaicUqacOnui9nEkvl5uWmCghcFzdbwHCwbnaeZrJ9iR+H01ON2wCn7qy9iXLbwaDk+jw0TTBIWrtZBuXY43X2MDhl8pLRgDZdtVV/S5F0remyWYZKJT7aTPdvgNEqo2abQ08EOyoliAdQgwxYsRi4FnBuacXFr9RGI0/jInCInK3ZuBmKR4irxjcRgB7VwEVdH/7YTRt2e2ySWuTwoMPLoV4Y0woZY1eXBdFg/P+U8Ay+MFDNaylKYgm9uDlMJkBJbAsrPpd1W/9Xo2Q0FN4MHKyWLzf0HucvNL0XHdKxfd5ZCSadGRBf/CVrtzSE/BKn0AtWpjlIOw6AS2wq+lt6ccnBdefQjeJ6f5Am88EWvBZFPjHKZvCG0OSOKAv82XkDQb8AYs+1CYVs+rRXRsUo0sQfo0pQG0vQlDIFyinUK5nkVix7G3r4PYrKdhGK8mgy1S0MSK3VjzeL1J+3zDg3niRGsmbqAMF8ev/8KqRObK9Gq6QtQnQHWXMs0d1k3GrgmcwGowAawBeJE/ormvvlLxRNPQMmBJaXsfKBcdVWCI5pDsPkgZY0XyzhESmrZE/FrdcFhF4AKfoukEFbPWqWthtz9Vgx5WkZ/wMLTs8nvlLBxdlgeOgxPbAPwGxRNJfwaJXRW+/KALdndUFGLCPuM3ZyZFLXCziGowAiyl/KRIjXVXd95rsVSgjS576fOz6jMn0TA5+hEDh2SITeXZ898uCq+J/jpxmaarVrm/nT1i6Nydgr9SVEhpw1oap9coGyI/p6SSndLv0PEYBr8MEnajnwUsvpJHGJHCwFKX/KEU3GAXDqjVZRsRVg0kROL9esHp8Uy+FpFDSBTH7CLei3Ty2oZP6SxTjl5r0Y+Nyu1RBkDs2/AwTWac0sZKVxNAqoEeAbG+VRuM="}/*/VAULT*/;
+(() => {
+  const form = $('#lock'), grid = $('#vault-grid'), msg = $('#lock-msg'), KEY = 'galaPw';
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ytId = s => (s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+  const play = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
+  let list = [];
+
+  async function unseal(pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(VAULT.salt), iterations: VAULT.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(VAULT.iv) }, key, b64(VAULT.ct))));
+  }
+  function card(v, i) {
+    const id = v.src && ytId(v.src);
+    return `<button class="vcard${v.src ? '' : ' soon'}" type="button" data-v="${i}"${v.src ? '' : ' disabled'} style="animation-delay:${(i % 6) * 70}ms">
+      <span class="vthumb">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" />` : ''}<span class="vplay">${play}</span><span class="vdur">${v.src ? fmt(v.dur) : 'Coming soon'}</span>${v.src && v.embed === false ? '<span class="vyt">YouTube ↗</span>' : ''}</span>
+      <span class="vt">${esc(v.title)}</span><span class="vs">${esc(v.sub)}</span></button>`;
+  }
+  function show() {
+    const groups = [...new Set(list.map(v => v.group))];
+    grid.innerHTML = groups.map(g => `<h3 class="vg">${esc(g)}</h3><div class="vgrid${list.filter(v => v.group === g).length === 4 ? ' two' : ''}">${list.map((v, i) => v.group === g ? card(v, i) : '').join('')}</div>`).join('')
+      + '<div class="vfoot"><span>Shown on the big screen at the Urban Muaythai Gala, 5 December 2026.</span><button type="button" id="vault-lock">Lock again</button></div>';
+    form.hidden = true; grid.hidden = false;
+  }
+  async function tryOpen(pw, quiet) {
+    try { list = await unseal(pw); sessionStorage.setItem(KEY, pw); show(); return true; }
+    catch { if (!quiet) { msg.textContent = 'That password didn’t work. Try again.'; form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); } return false; }
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!VAULT || !crypto.subtle) { msg.textContent = 'The films aren’t ready yet. Check back soon.'; return; }
+    msg.textContent = 'Unlocking…';
+    if (await tryOpen($('#lock-pw').value, false)) msg.textContent = '';
+  });
+  grid.addEventListener('click', e => {
+    if (e.target.id === 'vault-lock') { sessionStorage.removeItem(KEY); list = []; grid.innerHTML = ''; grid.hidden = true; form.hidden = false; $('#lock-pw').value = ''; form.classList.add('seen'); return; }
+    const c = e.target.closest('.vcard'); if (!c || c.disabled) return;
+    const v = list[+c.dataset.v];
+    if (v.embed === false) { window.open(v.src, '_blank', 'noopener'); return; }  // music rights block in-page playback
+    openFilm(v.src, `${esc(v.title)}<span>${esc(v.sub)}</span>`);
+  });
+  const saved = sessionStorage.getItem(KEY);
+  if (saved && VAULT && crypto.subtle) tryOpen(saved, true);
+})();
 $('#replay').addEventListener('click', () => { endcard.classList.remove('show'); player.currentTime = 0; player.play(); });
 $$('.modal').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); });
